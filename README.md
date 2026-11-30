@@ -21,10 +21,21 @@ These bounds hold both for uniform measurement-statistics error and for the stro
 | Entanglement-breaking channel | Possible | A finite measure-and-prepare alphabet works exactly |
 | Pure output and not entanglement breaking | Impossible | Depends on the channel geometry |
 | Amplitude damping, fixed $`0\lt\eta\lt1`$ | Impossible | $`M_\eta(\varepsilon)=\Theta_\eta(\varepsilon^{-1/2})`$ |
+| Amplitude damping with fixed extra phase damping $`0\lt s\lt1`$ | Impossible | $`M_{\eta,s}(\varepsilon)=\Theta_{\eta,s}(\log(1/\varepsilon))`$ |
 | Identity channel | Impossible | $`M_1(\varepsilon)=\Theta(\varepsilon^{-1})`$ |
 | Complete reset | Zero bits | Zero bits |
 
-The generic quantum-side-input task, perfect-channel impossibility, and finite depolarizing-channel simulations originate in [Naik, Zartab, Gisin, and Banik](references/RELATED_WORK.md#naik2026). The contribution here is the complete qubit classification and the sharp amplitude-damping accuracy cost, proved through positivity at a pure output and the geometry of its neighborhood.
+Additional phase damping changes this accuracy law. Let the channel also multiply coherences by a fixed $`0\lt s\lt1`$. The pure output and exact finite-message obstruction remain, but
+
+```math
+M_{\eta,s}(\varepsilon)=\Theta_{\eta,s}(\log(1/\varepsilon)),
+\qquad
+C_{\eta,s}(\varepsilon)=\log_2\log(1/\varepsilon)+O_{\eta,s}(1).
+```
+
+The [matched dephased-damping theorem](science/dephased_damping.md) allows arbitrary shared randomness and physical decoders in its converse. An explicit latitude/azimuth menu attains the bound: Alice computes a convex decomposition of a slightly regularized output, sends a sampled vertex label, and Bob prepares that qubit before performing the requested joint measurement. This guarantees the outcome–reference error. Classical menu construction, arithmetic, state synthesis and the supplied measurement are separate implementation costs.
+
+The generic quantum-side-input task, perfect-channel impossibility, and finite depolarizing-channel simulations originate in [Naik, Zartab, Gisin, and Banik](references/RELATED_WORK.md#naik2026). The contribution here is the complete exact qubit classification and the matching accuracy laws for amplitude damping and its dephased family. The contrast isolates how quadratic versus quartic sphere contact changes approximate cost inside the same exact-impossibility class. [Svegborn, Bernal and Tavakoli](references/RELATED_WORK.md#svegborn2026) supply a close state-preparation-alphabet framework and an isotropic-noise comparison.
 
 ## Read the science
 
@@ -37,6 +48,7 @@ The [scientific overview](science/README.md) connects the question, proof mechan
 | Sharp amplitude-damping theorem, mechanism and endpoint comparison | [Geometry and examples](science/geometry_and_examples.md) |
 | Why randomized finite alphabets cannot evade the accuracy lower bound | [Cap-area lower bound](science/amplitude_lower.md) |
 | How a nonuniform spherical net supplies the matching protocol | [Preparation upper bound](science/amplitude_upper.md) |
+| How fixed additional phase noise changes the optimal alphabet to logarithmic | [Dephased damping: theorem, construction and converse](science/dephased_damping.md) |
 | Inherited results and differences from other simulation resources | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 | Reproducible finite checks and their limitations | [Verification](verification/README.md) |
 
@@ -57,13 +69,14 @@ From the repository root:
 ```bash
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify_science.py
+python3 verification/verify_dephased.py
 ```
 
-The deterministic checks compare independent channel representations, the Bell-effect transpose identity, output eigenvalues, support geometry and reference-state error propagation. They detect normalization and implementation errors; the universal impossibility and asymptotic communication bounds are established by the written proofs. See [verification](verification/README.md) for the tested scope and figure reproduction.
+The deterministic checks compare independent channel representations, the Bell-effect transpose identity, output eigenvalues, support geometry and reference-state error propagation. The dephased suite also builds actual finite latitude/azimuth menus, checks tested support directions and fixed-menu decompositions, and exercises the positive-effect scale inequalities. They detect normalization and implementation errors; the universal impossibility and asymptotic communication bounds are established by the written proofs. See [verification](verification/README.md) for the tested scope and figure reproduction.
 
 ## Scope
 
-The input to Alice is a complete classical description. The theorem concerns a worst-case finite message alphabet with uncharged local computation and input-independent shared randomness. It does not simulate an unknown, reference-entangled channel input. The quantitative law is one-way and holds for each fixed nontrivial damping parameter; no optimal two-parameter crossover or finite expected communication law is asserted. An arbitrary physical decoder is allowed in the converses, even though the upper construction prepares states.
+The input to Alice is a complete classical description. The theorem concerns a worst-case finite message alphabet with uncharged local computation and input-independent shared randomness. It does not simulate an unknown, reference-entangled channel input. The quantitative laws are one-way and fix the nontrivial channel parameters before error tends to zero. Their constants are nonuniform at zero extra phase noise and other endpoints. No optimal joint crossover or finite expected communication law is asserted. An arbitrary physical decoder is allowed in the converses, even though the upper construction prepares states.
 
 ## Purpose and contact
 

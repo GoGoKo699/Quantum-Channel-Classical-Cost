@@ -157,7 +157,7 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 ### M19 · The exact boundary depends on output geometry
 
 - **Central question:** Which noisy qubit channels admit finite exact generic simulation?
-- **Understanding target:** Apply the complete criterion to depolarization, incomplete and complete dephasing, amplitude damping and reset.
+- **Understanding target:** Apply the complete criterion to depolarization, incomplete and complete dephasing, amplitude damping, dephased amplitude damping and reset. Keep exact feasibility distinct from approximation rate.
 - **Dependencies and story role:** M12, M16–M18; integrates the exact theorem and its physical meaning.
 - **Conceptual connection:** Noise alone does not decide feasibility. Depolarizing channels can be non-entanglement-breaking yet finitely simulable, while nonzero amplitude-damping survival retains the obstruction.
 - **Sources:** Watrous §§2.2.3, 6.1.1 as foundations; [classification](../science/exact_classification.md#the-classification-theorem) and [examples](../science/exact_classification.md#examples-and-boundary-cases).
@@ -181,34 +181,34 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 ### M22 · Accuracy requires positive nearby weight
 
 - **Central question:** Can a decoder distribute its Bell response among mostly unsuitable effects?
-- **Understanding target:** Explain why small orthogonal leakage and a lower bound on total trace force a constant amount of response weight near each cap direction.
+- **Understanding target:** Explain why small orthogonal leakage and a lower bound on total trace force a constant amount of response weight near each cap direction. For additional phase damping, follow the low/middle/high diagonal split that forces constant shared-seed weight at each input scale.
 - **Dependencies and story role:** M02, M07, M21; extracts the quantitative restriction imposed by positivity.
 - **Conceptual connection:** Dividing an effect by its trace is a proof device. The trace weights preserve the general physical decoder model.
-- **Sources:** Watrous §§1.1.3, 2.3.1; [lower-bound proof, Section 5](../science/amplitude_lower.md#5-accurate-effects-require-a-constant-weight-of-nearby-response-states).
+- **Sources:** Watrous §§1.1.3, 2.3.1; [cap-weight proof](../science/amplitude_lower.md#5-accurate-effects-require-a-constant-weight-of-nearby-response-states) and [diagonal-scale weight](../science/dephased_damping.md#every-scale-needs-a-constant-weight-of-suitable-effects).
 
-### M23 · Area counting gives the lower exponent
+### M23 · Count hard directions and disjoint scales
 
 - **Central question:** How many response effects are needed to cover the hard directions?
-- **Understanding target:** Combine the area served by one normalized effect with the required positive weight, and explain why averaging over shared seeds preserves the bound.
+- **Understanding target:** Combine cap area with positive response weight for the amplitude-damping lower bound. Then explain why geometric input scales give disjoint effect-diagonal bins, with at most one bin per effect at each seed, in the dephased-family converse.
 - **Dependencies and story role:** M09, M21–M22; completes the approximate converse.
 - **Conceptual connection:** A cap of area proportional to $`\sqrt\varepsilon`$ requires order $`\varepsilon^{-1/2}`$ labels when each response serves area of order $`\varepsilon`$.
-- **Sources:** Watrous §1.2.2 for probability foundations; [lower-bound proof, Section 6](../science/amplitude_lower.md#6-cap-area-counting-is-unchanged-by-arbitrary-shared-randomness).
+- **Sources:** Watrous §1.2.2 for probability foundations; [cap-area count](../science/amplitude_lower.md#6-cap-area-counting-is-unchanged-by-arbitrary-shared-randomness) and [disjoint geometric scales](../science/dephased_damping.md#count-disjoint-geometric-scales).
 
 ### M24 · Regularization opens a support margin
 
 - **Central question:** How much geometric space does a small allowed error buy?
-- **Understanding target:** Interpret a support function, its quartic deficit in the polar normal angle and the additional margin produced by mixing with the maximally mixed state.
+- **Understanding target:** Interpret a support function and the margin from mixing with the maximally mixed state. Distinguish quartic amplitude-damping contact from the quadratic contact produced by any fixed additional phase damping.
 - **Dependencies and story role:** M07–M08, M20; begins a constructive protocol from supporting planes.
 - **Conceptual connection:** The global support inequality justifies the construction; the local quartic expansion explains its mesh scales.
-- **Sources:** Watrous §1.2.1; [upper-bound proof, Sections 1–2](../science/amplitude_upper.md#1-the-output-ellipsoid-and-its-sphere-contact).
+- **Sources:** Watrous §1.2.1; [quartic contact](../science/amplitude_upper.md#1-the-output-ellipsoid-and-its-sphere-contact) and [quadratic contact](../science/dephased_damping.md#quadratic-contact-of-the-output-ellipsoid).
 
 ### M25 · Adapt the net to the available margin
 
 - **Central question:** Where must the preparation vertices be dense?
-- **Understanding target:** Explain the inner cap, dyadic annuli and outer region, then relate their covering radii to their numbers of vertices.
+- **Understanding target:** Explain the inner cap, dyadic annuli and outer region. Derive inverse-square-root alphabet growth from a mesh proportional to squared angle, and logarithmic growth from an explicit latitude/azimuth mesh proportional to angle.
 - **Dependencies and story role:** M24; constructs a finite menu with the desired scaling.
 - **Conceptual connection:** A uniform mesh wastes vertices away from the pure output. Summing the annular counts gives order $`\varepsilon^{-1/2}`$ vertices for fixed interior survival.
-- **Sources:** Watrous §1.2.1 for compactness foundations; [upper-bound proof, Section 3](../science/amplitude_upper.md#3-a-finite-spherical-net-with-the-required-mesh).
+- **Sources:** Watrous §1.2.1 for compactness foundations; [amplitude-damping net](../science/amplitude_upper.md#3-a-finite-spherical-net-with-the-required-mesh) and [explicit latitude/azimuth grids](../science/dephased_damping.md#explicit-latitude-and-azimuth-grids).
 
 ### M26 · Support domination certifies containment
 
@@ -229,10 +229,10 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 ### M28 · Match the law and separate its endpoints
 
 - **Central question:** What do the two bounds establish, and where does their regime end?
-- **Understanding target:** Derive the half-logarithmic bit law from the matching alphabet exponent, while keeping survival fixed and treating reset and identity separately.
+- **Understanding target:** Derive the half-logarithmic amplitude-damping bit law and the double-logarithmic bit law with fixed additional phase damping. Keep channel parameters fixed before taking the error limit, and treat zero phase noise, complete dephasing, reset and identity separately.
 - **Dependencies and story role:** M12, M23, M27; integrates the approximation theorem.
 - **Conceptual connection:** Reset needs one label; identity requires order $`\varepsilon^{-1}`$ labels. Parameter-dependent constants prevent an unsupported interchange of limits.
-- **Sources:** Watrous §§1.1.3, 2.2.1 as foundations; [sharp theorem](../science/geometry_and_examples.md#the-sharp-amplitude-damping-theorem) and [endpoints](../science/geometry_and_examples.md#endpoints-and-other-channels).
+- **Sources:** Watrous §§1.1.3, 2.2.1 as foundations; [amplitude-damping theorem](../science/geometry_and_examples.md#the-sharp-amplitude-damping-theorem), [dephased-family theorem](../science/dephased_damping.md#channel-task-and-theorem), and [limits](../science/dephased_damping.md#implementation-attribution-and-limits).
 
 ### M29 · Separate inherited ingredients, new proofs and checks
 
@@ -244,8 +244,8 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 
 ### M30 · Explain the complete communication story
 
-- **Central question:** Why can some noisy channels be simulated exactly while amplitude damping has a diverging accuracy cost?
-- **Understanding target:** Connect the experiment, coherent pure-output boundary, finite constructions and matching approximate bounds into one explanation with its assumptions intact.
+- **Central question:** Why can channels with the same exact obstruction have different approximate communication costs?
+- **Understanding target:** Connect the experiment, coherent pure-output boundary, finite constructions and both matching approximate laws into one explanation. Explain how extra phase noise changes contact geometry while preserving exact nonfeasibility.
 - **Dependencies and story role:** M12, M19, M28–M29; synthesizes both phases and the contribution as a whole.
 - **Conceptual connection:** Output geometry controls this known-input classical interface. The established conclusions concern exact feasibility and one-way worst-case accuracy cost, with separate boundaries for interaction, expected communication and implementation complexity.
 - **Sources:** Watrous Chapters 1–3 and §6.1.1 as the shared foundation; [model](../science/model.md), [classification](../science/exact_classification.md) and [geometric synthesis](../science/geometry_and_examples.md#resource-interpretation).

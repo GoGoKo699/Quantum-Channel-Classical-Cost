@@ -46,3 +46,15 @@ For the quantitative converse, check the cap Jacobian, the small-eigenvalue leak
 For the construction, check the global support inequality, cap and annular packing counts, and support domination in every normal direction. This proves containment for the whole channel image. The fixed vertex set determines the alphabet; the four-vertex Carathéodory decomposition for one input does not determine the global alphabet size.
 
 Finally, check the operational boundary: error is uniform over known input descriptions and unknown side states, the upper bound is stable under a side reference, and only exact finite feasibility is transferred to finite interactive communication. No optimal quantitative interactive law is asserted.
+
+## Additional phase noise
+
+Run the independent dephased-family checks with the same NumPy dependency:
+
+```bash
+python3 verification/verify_dephased.py
+```
+
+The [reference result](dephased_reference_output.json) records the fixed-seed run. The script compares composed Kraus and affine channel representations, Bell probabilities including complex inputs, the negative Choi partial-transpose minor, the rationalized support identity and the quadratic lower bound. It constructs the actual latitude/azimuth menus for three fixed parameter/error triples, checks their covering certificates and support on specified normals, and finds nine explicit decompositions in those fixed menus. Preparing their sampled states is compared with the averaged state under a general four-outcome joint POVM and an entangled side reference. Four hundred separate random positive-effect/selection-kernel cases test the low/high/middle inequalities and disjoint-bin count.
+
+The implementation uses the exact grid from the [analytical construction](../science/dephased_damping.md#explicit-latitude-and-azimuth-grids), without an optimal-packing assumption. Its conservative menus are finite examples, not optimized codebooks. Tested support directions and decoder effects are finite; the proof supplies universal containment and the continuous-shared-randomness lower bound. The script does not fit an asymptotic slope, solve a uniform small-phase-noise crossover, or claim optimal finite constants.
