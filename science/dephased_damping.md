@@ -158,10 +158,10 @@ for a universal constant $`C`$. The fixed channel supplies $`\kappa`$; the menu 
 If a unit normal $`n`$ is within angle $`d`$ of its supplied vertex $`v`$, then $`1-n\cdot v=1-\cos d\le d^2/2`$. In the cap, this loss is at most $`\kappa\delta/8\le\delta`$. In an annulus it is at most $`\kappa R_j^2/8\le\kappa\theta^2/2`$. In the outer region it is at most $`\kappa/8\le\kappa\theta^2/2`$. Thus, in every direction,
 
 ```math
-h_{\operatorname{conv}V}(n)\ge h_{\mathcal K}(n).
+h_{\mathrm{conv}V}(n)\ge h_{\mathcal K}(n).
 ```
 
-The separating-hyperplane characterization of convex containment gives $`\mathcal K\subseteq\operatorname{conv}V`$. Associate to each vertex the physical state $`\tau_k=(I+v_k\cdot\sigma)/2`$. For her known input, Alice finds probabilities satisfying
+The separating-hyperplane characterization of convex containment gives $`\mathcal K\subseteq\mathrm{conv}V`$. Associate to each vertex the physical state $`\tau_k=(I+v_k\cdot\sigma)/2`$. For her known input, Alice finds probabilities satisfying
 
 ```math
 \widetilde\rho=\sum_kp_k(\rho)\tau_k,
