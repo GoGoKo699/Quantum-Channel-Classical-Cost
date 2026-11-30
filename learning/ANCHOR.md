@@ -4,7 +4,7 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information* (2
 
 The central question is concrete: if Alice knows a qubit state's complete description, how much classical information must she send so that Bob can use the channel output in a joint measurement with an unknown quantum system? Learning the state-and-measurement language makes the question precise. Convex geometry and positivity then explain why some noisy channels admit finite exact communication, while amplitude damping requires an alphabet that grows as the error decreases.
 
-Use the [30-milestone map](MILESTONES.md) to follow the whole story. Its first 12 milestones assemble the background; its remaining 18 connect the exact obstruction, finite constructions, and matching accuracy law. This bridge identifies the needed textbook tools and supplies the conceptual steps into the project's proofs. Reading the entire book is unnecessary.
+Use the [30-milestone map](MILESTONES.md) to follow the whole story. Its first 12 milestones assemble the background; its remaining 18 connect the exact obstruction, finite constructions, and contrasting matching accuracy laws. This bridge identifies the needed textbook tools and supplies the conceptual steps into the project's proofs. Reading the entire book is unnecessary.
 
 ## Focused source route
 
@@ -133,10 +133,31 @@ C_\eta(\varepsilon)=\tfrac12\log_2(1/\varepsilon)+O_\eta(1).
 
 The construction first bounds the trace distance of the averaged prepared state. Tensoring with $`\omega_{BR}`$ preserves that bound; applying the measurement-and-discard channel cannot increase it. This supplies the reference-stable guarantee. At complete reset one label suffices exactly; at the identity endpoint the optimal alphabet is of order $`\varepsilon^{-1}`$. The fixed-channel constants cannot be treated as uniform at either endpoint.
 
+## Why additional phase damping changes the alphabet
+
+Retain the same known input and unknown side-input experiment. After amplitude damping, let a phase channel multiply coherence by a fixed $`0\lt s\lt1`$. A concrete example uses $`\eta=s=1/2`$ and input $`\sqrt{3/4}|0\rangle+\sqrt{1/4}|1\rangle`$. Its output is
+
+```math
+\rho_{\mathrm{out}}=
+\begin{pmatrix}
+7/8&\sqrt6/16\\
+\sqrt6/16&1/8
+\end{pmatrix},
+\qquad \det\rho_{\mathrm{out}}=11/128.
+```
+
+Removing only the additional phase damping doubles each off-diagonal entry and changes the determinant to $`1/64`$. The population is unchanged. Near the pure ground-state output, the extra phase noise makes impurity grow at first order in the input excited population, rather than second order. The channel is still not entanglement breaking: its pure-output coherence tangent remains nonzero.
+
+The [canonical proof](../science/dephased_damping.md) uses this change in two complementary ways. Its output support deficit is quadratic in the polar normal angle, with leading coefficient $`(1-s^2)/2`$, whereas pure amplitude damping has quartic deficit. The allowed error supplies a margin $`\varepsilon+\theta^2`$. A mesh proportional to $`\theta`$ costs only a constant number of vertices in each dyadic annulus. There are logarithmically many annuli, so a fixed finite menu with $`O_{\eta,s}(\log(1/\varepsilon))`$ labels suffices. Alice samples its convex decomposition; Bob prepares the selected qubit and measures it with his actual side input. Watrous's convexity and contractivity tools explain containment and the reference guarantee; the scale-dependent construction is supplied by the project.
+
+For the converse, the Bell effect along input amplitude $`t`$ must retain coherence of order $`t`$ with a small diagonal of order $`t^2`$. A physical response effect with diagonal $`f`$ has coherence at most $`\sqrt f`$. Split the responses into values much smaller than $`t^2`$, comparable to $`t^2`$, and much larger. Probability normalization makes the first group insufficient; the observed small diagonal makes the third group insufficient. A constant fraction of shared seeds must therefore supply a comparable response. Geometrically separated input amplitudes require disjoint ranges of $`f`$. A fixed effect has one value of $`f`$ at each seed and can serve only one such range. Counting these logarithmically many ranges yields the matching lower bound even for continuous shared randomness and general physical decoders.
+
+Thus the fixed-length bit law is $`\log_2\log(1/\varepsilon)+O_{\eta,s}(1)`$. This compares two fixed channels before the error limit. The constants become nonuniform as $`s\to1`$; replacing $`s`$ by a quantity that changes with $`\varepsilon`$ would need a separate crossover theorem. At $`s=0`$ a two-label exact dephasing protocol applies, while $`s=1`$ returns to the half-logarithmic amplitude-damping bit law.
+
 ## Where the textbook ends and the research begins
 
 Watrous supplies the operator, channel, measurement, distance, and convexity language. The operational setting, exact identity obstruction, depolarizing constructions, and finite-interaction feasibility reduction are credited to [Naik and coauthors](../references/RELATED_WORK.md#naik2026). The standard entanglement-breaking characterization is credited to [Horodecki, Shor, and Ruskai](../references/RELATED_WORK.md#horodecki2003). These are research dependencies, not additional educational anchors.
 
-The repository supplies the finite-effect tangent lemma, its complete qubit-channel classification, and the matching amplitude-damping cap and net arguments. Its [verification guide](../verification/README.md) checks matrix conventions and representative identities; the universal results use the analytical proofs. The exact finite-versus-infinite classification also covers uniformly finite public interaction trees. The quantitative accuracy law is one-way, counts the worst-case alphabet, and makes no claim about expected communication, optimal interaction, local computation time, or state-synthesis precision.
+The repository supplies the finite-effect tangent lemma, its complete exact qubit-channel classification, the amplitude-damping cap and net arguments, and the dephased-damping scale converse and logarithmic menu. The related shared-randomness state-preparation framework and isotropic-noise comparison are credited to [Svegborn, Bernal and Tavakoli](../references/RELATED_WORK.md#svegborn2026). Its [verification guide](../verification/README.md) checks matrix conventions and representative identities; the universal results use the analytical proofs. The exact finite-versus-infinite classification also covers uniformly finite public interaction trees. The quantitative accuracy law is one-way, counts the worst-case alphabet, and makes no claim about expected communication, optimal interaction, local computation time, or state-synthesis precision.
 
 Continue with the [milestone map](MILESTONES.md), or use the [science route](../science/README.md) to enter the canonical statements and proofs directly.

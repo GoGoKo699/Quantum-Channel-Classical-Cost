@@ -208,7 +208,7 @@ A finite strategy table can be much larger than the original interactive transcr
 | Result | Communication model |
 |---|---|
 | Exact finite-versus-infinite classification | One-way protocols and finite public interaction trees |
-| Matching amplitude-damping accuracy cost | One-way protocols with worst-case alphabet size $`M`$ |
+| Matching amplitude-damping and fixed-dephased-damping accuracy costs | One-way protocols with worst-case alphabet size $`M`$ |
 | Finite expected communication with unbounded messages or stopping times | Not determined here |
 | Sharp quantitative advantage or limitation of interaction | Not determined here |
 

@@ -94,6 +94,25 @@ The lower proof uses near-pure directions; the upper proof uses supporting plane
 
 The plotted geometry is defined by the formulas above. The [generator](../verification/plot_geometry.py) uses the rationalized deficit to avoid cancellation close to the pole. It does not fit an exponent to simulated protocol costs.
 
+## Fixed extra phase damping
+
+After amplitude damping, apply a channel that multiplies off-diagonal entries by a fixed $`0\lt s\lt1`$. Its output support is
+
+```math
+h_{\eta,s}(\theta)=(1-\eta)\cos\theta
+++\sqrt{s^2\eta\sin^2\theta+\eta^2\cos^2\theta}.
+```
+
+The near-pole deficit is now $`(1-s^2)\theta^2/2+O_{\eta,s}(\theta^4)`$. The full [dephased-damping proof](dephased_damping.md) obtains
+
+```math
+M_{\eta,s}(\varepsilon)=\Theta_{\eta,s}(\log(1/\varepsilon))
+```
+
+for both the statistical and reference-stable error criteria. Its explicit finite preparation menu uses a mesh proportional to polar angle outside the innermost cap. Each dyadic annulus costs only a channel-dependent constant number of vertices. A geometric-scale converse for arbitrary positive response effects supplies the matching logarithmic lower bound.
+
+Thus two channels with the same exact finite-message obstruction can have different approximate alphabet classes. The additional phase noise is held fixed before the error limit; this is not a uniform crossover theorem as $`s\to1`$.
+
 ## Endpoints and other channels
 
 At complete reset, Bob prepares a fixed state and no input information is needed. At the identity endpoint, every direction on the sphere remains pure. The same area argument must cover the whole sphere, giving $`\Omega(\varepsilon^{-1})`$ messages; an ordinary spherical net supplies the matching upper bound. Thus

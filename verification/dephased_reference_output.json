@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "seed": 20261130,
+  "matrix_cases": 64,
+  "max_affine_residual": 3.3306690738754696e-16,
+  "max_bell_residual": 1.1102230246251565e-16,
+  "max_choi_minor_residual": 2.7755575615628914e-17,
+  "geometry_cases": 36036,
+  "max_support_residual": 1.1102230246251565e-15,
+  "max_quadratic_relative_error": 1.2331407190924182e-06,
+  "actual_menu_vertex_counts": [
+    28203,
+    17340,
+    22511
+  ],
+  "max_covering_radius_ratio": 0.49820275246739926,
+  "min_tested_support_slack": 0.020000000000000018,
+  "fixed_menu_decompositions": 9,
+  "max_decomposition_residual": 2.220446049250313e-16,
+  "reference_cases": 9,
+  "max_reference_error": 0.011601746077823216,
+  "random_effect_and_bin_cases": 400,
+  "scope": "Finite identities, explicit menus, tested normals and effects; analytical proofs establish universal bounds."
+}

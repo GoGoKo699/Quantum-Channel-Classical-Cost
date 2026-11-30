@@ -28,6 +28,14 @@ The [upper construction](amplitude_upper.md) slightly depolarizes the desired ou
 
 These arguments match the error exponent without identifying all physical simulators with preparation protocols. The lower bound uses the weaker measurement-statistics error; the upper bound satisfies the stronger reference-stable criterion.
 
+## Additional phase noise changes the cost class
+
+The [dephased-damping theorem](dephased_damping.md) keeps the same task and adds any fixed nonzero phase damping after amplitude damping. The pure ground-state output and exact obstruction remain. However, the optimal approximate alphabet is now $`\Theta_{\eta,s}(\log(1/\varepsilon))`$, giving $`\log_2\log(1/\varepsilon)+O_{\eta,s}(1)`$ fixed bits.
+
+The extra phase noise converts quartic sphere contact into quadratic contact. A latitude/azimuth net then needs only a constant number of vertices per dyadic polar scale, and there are logarithmically many scales. The converse uses a different count: positivity forces a constant probability of suitable response effects at every geometric input scale, while each fixed decoder effect can occupy only one of a set of disjoint diagonal-value bins. This remains valid when the shared seed is continuous and Alice changes every selection probability with the input.
+
+The constructive protocol uses one precomputed finite menu for all inputs and needs no shared randomness. Its reference-stable error matches the weaker statistical converse in order. The theorem fixes both noise parameters; taking extra phase noise to zero is a different limit.
+
 ## Result ownership and reading route
 
 | Question | Canonical source |
@@ -37,9 +45,10 @@ These arguments match the error exponent without identifying all physical simula
 | What is the sharp approximate theorem and what does it mean? | [Geometry and examples](geometry_and_examples.md) |
 | Why does arbitrary shared randomness fail to lower the exponent? | [Cap-area converse](amplitude_lower.md) |
 | How does a single finite global alphabet achieve that exponent? | [Adaptive-net construction](amplitude_upper.md) |
+| Why does extra phase noise produce a logarithmic alphabet? | [Dephased-damping theorem and proofs](dephased_damping.md) |
 | Which ingredients are inherited from prior research? | [Related work](../references/RELATED_WORK.md) |
 | How can the matrix identities and error propagation be reproduced? | [Verification](../verification/README.md) |
 
 The [Watrous bridge](../learning/ANCHOR.md) supplies a focused introduction and convention dictionary. The [30-milestone map](../learning/MILESTONES.md) assembles the background before following the proof mechanisms to their combined conclusion.
 
-The quantitative theorem concerns one-way, uniform worst-case communication at a fixed damping parameter. Complete reset and identity have different limiting behavior. Optimal interactive cost, finite expected communication, and a uniform joint damping–accuracy crossover are separate questions. The numerical checks validate concrete identities and examples; the universal claims are established by the proofs above.
+The quantitative theorems concern one-way, uniform worst-case communication at fixed channel parameters. Complete reset and identity have different limiting behavior. Optimal interactive cost, finite expected communication, and a uniform joint damping–accuracy crossover are separate questions. The numerical checks validate concrete identities and examples; the universal claims are established by the proofs above.
