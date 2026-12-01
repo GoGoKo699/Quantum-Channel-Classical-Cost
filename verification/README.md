@@ -57,4 +57,14 @@ python3 verification/verify_dephased.py
 
 The [reference result](dephased_reference_output.json) records the fixed-seed run. The script compares composed Kraus and affine channel representations, Bell probabilities including complex inputs, the negative Choi partial-transpose minor, the rationalized support identity and the quadratic lower bound. It constructs the actual latitude/azimuth menus for three fixed parameter/error triples, checks their covering certificates and support on specified normals, and finds nine explicit decompositions in those fixed menus. Preparing their sampled states is compared with the averaged state under a general four-outcome joint POVM and an entangled side reference. Four hundred separate random positive-effect/selection-kernel cases test the low/high/middle inequalities and disjoint-bin count.
 
-The implementation uses the exact grid from the [analytical construction](../science/dephased_damping.md#explicit-latitude-and-azimuth-grids), without an optimal-packing assumption. Its conservative menus are finite examples, not optimized codebooks. Tested support directions and decoder effects are finite; the proof supplies universal containment and the continuous-shared-randomness lower bound. The script does not fit an asymptotic slope, solve a uniform small-phase-noise crossover, or claim optimal finite constants.
+The implementation uses the exact grid from the [analytical construction](../science/dephased_damping.md#explicit-latitude-and-azimuth-grids). Its conservative menus are finite examples. The proof supplies universal containment and the continuous-shared-randomness lower bound.
+
+## Uniform damping crossover
+
+```bash
+python3 verification/verify_crossover.py
+```
+
+The [reference output](crossover_reference_output.json) records the completed run. It compares the rationalized support identity with direct support on both hemispheres and tests the pure-output determinant against the Kraus channel. It checks the two-pole grid's covering certificates and evaluates its support on sampled directions. The grid is represented by complete latitude rings with evenly spaced azimuths, so the counts include every label. The weighted-cap diagnostic uses the spherical half-angle identity to integrate eligible azimuthal coverage for selected effect directions at four parameter settings. The last check compares the crossover integral with elementary endpoint formulas and tests values on both sides of the phase-noise crossover.
+
+For the analytical audit, follow the [uniform proof](../science/damping_crossover.md). Check the dimensionless support deficits at the two poles, the bounded weighted area per response including the central cap, and the separate positive-effect scale bound when the phase-noise parameter is bounded below. Finite samples and quadrature are diagnostics for those steps. The uniform optimal order follows from the proof.

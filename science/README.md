@@ -34,7 +34,11 @@ The [dephased-damping theorem](dephased_damping.md) keeps the same task and adds
 
 The extra phase noise converts quartic sphere contact into quadratic contact. A latitude/azimuth net then needs only a constant number of vertices per dyadic polar scale, and there are logarithmically many scales. The converse uses a different count: positivity forces a constant probability of suitable response effects at every geometric input scale, while each fixed decoder effect can occupy only one of a set of disjoint diagonal-value bins. This remains valid when the shared seed is continuous and Alice changes every selection probability with the input.
 
-The constructive protocol uses one precomputed finite menu for all inputs and needs no shared randomness. Its reference-stable error matches the weaker statistical converse in order. The theorem fixes both noise parameters; taking extra phase noise to zero is a different limit.
+The constructive protocol uses one precomputed finite menu for all inputs and needs no shared randomness. Its reference-stable error matches the weaker statistical converse in order.
+
+## The joint accuracy and damping law
+
+When the channel itself changes with the error tolerance, the [uniform crossover theorem](damping_crossover.md) keeps both contributions to the output's purity deficit. At north-polar angle $`r`$, the relevant tolerance is of order $`\varepsilon+(1-s^2)r^2+(1-\eta)r^4`$. A preparation grid uses an angular mesh proportional to the square root of this tolerance. The converse weights each requested output direction by its inverse and shows that each physical response effect covers a bounded weighted area. Both calculations give the same integral after the change of variable $`x=r^2`$. The second pole is accounted for when the channel approaches the identity or phase damping alone.
 
 ## Result ownership and reading route
 
@@ -46,9 +50,10 @@ The constructive protocol uses one precomputed finite menu for all inputs and ne
 | Why does arbitrary shared randomness fail to lower the exponent? | [Cap-area converse](amplitude_lower.md) |
 | How does a single finite global alphabet achieve that exponent? | [Adaptive-net construction](amplitude_upper.md) |
 | Why does extra phase noise produce a logarithmic alphabet? | [Dephased-damping theorem and proofs](dephased_damping.md) |
+| What is the uniform cost as the damping parameters and required error change together? | [Uniform crossover theorem](damping_crossover.md) |
 | Which ingredients are inherited from prior research? | [Related work](../references/RELATED_WORK.md) |
 | How can the matrix identities and error propagation be reproduced? | [Verification](../verification/README.md) |
 
 The [Watrous bridge](../learning/ANCHOR.md) supplies a focused introduction and convention dictionary. The [30-milestone map](../learning/MILESTONES.md) assembles the background before following the proof mechanisms to their combined conclusion.
 
-The quantitative theorems concern one-way, uniform worst-case communication at fixed channel parameters. Complete reset and identity have different limiting behavior. Optimal interactive cost, finite expected communication, and a uniform joint damping–accuracy crossover are separate questions. The numerical checks validate concrete identities and examples; the universal claims are established by the proofs above.
+The quantitative theorems concern one-way, uniform worst-case communication. The crossover theorem applies with a positive survival floor and coherence multiplier at least one half. Optimal interactive cost and finite expected communication are separate questions. The numerical checks validate concrete identities and examples. The proofs above establish the universal claims.

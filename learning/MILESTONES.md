@@ -189,10 +189,10 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 ### M23 · Count hard directions and disjoint scales
 
 - **Central question:** How many response effects are needed to cover the hard directions?
-- **Understanding target:** Combine cap area with positive response weight for the amplitude-damping lower bound. Then explain why geometric input scales give disjoint effect-diagonal bins, with at most one bin per effect at each seed, in the dephased-family converse.
+- **Understanding target:** Combine cap area with positive response weight for the amplitude-damping lower bound. Explain the disjoint effect-diagonal bins for fixed dephasing and the inverse-tolerance area weight when the phase noise changes with accuracy.
 - **Dependencies and story role:** M09, M21–M22; completes the approximate converse.
 - **Conceptual connection:** A cap of area proportional to $`\sqrt\varepsilon`$ requires order $`\varepsilon^{-1/2}`$ labels when each response serves area of order $`\varepsilon`$.
-- **Sources:** Watrous §1.2.2 for probability foundations; [cap-area count](../science/amplitude_lower.md#6-cap-area-counting-is-unchanged-by-arbitrary-shared-randomness) and [disjoint geometric scales](../science/dephased_damping.md#count-disjoint-geometric-scales).
+- **Sources:** Watrous §1.2.2 for probability foundations, [cap-area count](../science/amplitude_lower.md#6-cap-area-counting-is-unchanged-by-arbitrary-shared-randomness), [disjoint scales](../science/dephased_damping.md#count-disjoint-geometric-scales) and [weighted cap](../science/damping_crossover.md#each-response-covers-bounded-weighted-area).
 
 ### M24 · Regularization opens a support margin
 
@@ -205,10 +205,10 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 ### M25 · Adapt the net to the available margin
 
 - **Central question:** Where must the preparation vertices be dense?
-- **Understanding target:** Explain the inner cap, dyadic annuli and outer region. Derive inverse-square-root alphabet growth from a mesh proportional to squared angle, and logarithmic growth from an explicit latitude/azimuth mesh proportional to angle.
+- **Understanding target:** Explain the cap and dyadic annuli at each pole. Count the vertices using the square root of the local support tolerance as the mesh. Recover the fixed quartic and quadratic contact examples.
 - **Dependencies and story role:** M24; constructs a finite menu with the desired scaling.
 - **Conceptual connection:** A uniform mesh wastes vertices away from the pure output. Summing the annular counts gives order $`\varepsilon^{-1/2}`$ vertices for fixed interior survival.
-- **Sources:** Watrous §1.2.1 for compactness foundations; [amplitude-damping net](../science/amplitude_upper.md#3-a-finite-spherical-net-with-the-required-mesh) and [explicit latitude/azimuth grids](../science/dephased_damping.md#explicit-latitude-and-azimuth-grids).
+- **Sources:** Watrous §1.2.1 for compactness foundations, [amplitude-damping net](../science/amplitude_upper.md#3-a-finite-spherical-net-with-the-required-mesh) and [two-pole count](../science/damping_crossover.md#covering-and-count).
 
 ### M26 · Support domination certifies containment
 
@@ -229,10 +229,10 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 ### M28 · Match the law and separate its endpoints
 
 - **Central question:** What do the two bounds establish, and where does their regime end?
-- **Understanding target:** Derive the half-logarithmic amplitude-damping bit law and the double-logarithmic bit law with fixed additional phase damping. Keep channel parameters fixed before taking the error limit, and treat zero phase noise, complete dephasing, reset and identity separately.
+- **Understanding target:** Obtain the identity, fixed amplitude-damping and fixed phase-damping laws from the joint integral. Derive the square-root error scale for the onset of phase-noise effects at fixed amplitude loss. Identify the parameter domain and the distinct complete-dephasing and reset protocols.
 - **Dependencies and story role:** M12, M23, M27; integrates the approximation theorem.
-- **Conceptual connection:** Reset needs one label; identity requires order $`\varepsilon^{-1}`$ labels. Parameter-dependent constants prevent an unsupported interchange of limits.
-- **Sources:** Watrous §§1.1.3, 2.2.1 as foundations; [amplitude-damping theorem](../science/geometry_and_examples.md#the-sharp-amplitude-damping-theorem), [dephased-family theorem](../science/dephased_damping.md#channel-task-and-theorem), and [limits](../science/dephased_damping.md#implementation-attribution-and-limits).
+- **Conceptual connection:** The identity requires order $`\varepsilon^{-1}`$ labels because every output direction needs the same accuracy. The integral tracks the transition as the purity deficit changes with the error.
+- **Sources:** Watrous §§1.1.3, 2.2.1 as foundations, [joint limits](../science/damping_crossover.md#consequences) and [fixed-channel boundaries](../science/dephased_damping.md#implementation-attribution-and-limits).
 
 ### M29 · Separate inherited ingredients, new proofs and checks
 
@@ -245,7 +245,7 @@ Watrous section numbers refer to the author's [2018 manuscript](https://cs.uwate
 ### M30 · Explain the complete communication story
 
 - **Central question:** Why can channels with the same exact obstruction have different approximate communication costs?
-- **Understanding target:** Connect the experiment, coherent pure-output boundary, finite constructions and both matching approximate laws into one explanation. Explain how extra phase noise changes contact geometry while preserving exact nonfeasibility.
+- **Understanding target:** Connect the experiment, coherent pure-output boundary, and matching uniform approximation law. Explain how the same angular tolerance controls preparation and the coverage of arbitrary physical effects.
 - **Dependencies and story role:** M12, M19, M28–M29; synthesizes both phases and the contribution as a whole.
 - **Conceptual connection:** Output geometry controls this known-input classical interface. The established conclusions concern exact feasibility and one-way worst-case accuracy cost, with separate boundaries for interaction, expected communication and implementation complexity.
-- **Sources:** Watrous Chapters 1–3 and §6.1.1 as the shared foundation; [model](../science/model.md), [classification](../science/exact_classification.md) and [geometric synthesis](../science/geometry_and_examples.md#resource-interpretation).
+- **Sources:** Watrous Chapters 1–3 and §6.1.1 as the shared foundation, [model](../science/model.md), [classification](../science/exact_classification.md) and [uniform law](../science/damping_crossover.md).
