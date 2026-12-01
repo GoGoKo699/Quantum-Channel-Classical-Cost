@@ -11,6 +11,7 @@ Known classical descriptions of qubit inputs; unknown physical quantum side inpu
 - science/amplitude_lower.md: explicit lower bound using near-pure output directions, positive trace weights and cap-area integration over arbitrary shared randomness.
 - science/amplitude_upper.md: exact support function, finite adaptive spherical net, convex containment, measurable encoding, reference-stable error.
 - science/dephased_damping.md: fixed extra phase damping changes the alphabet to Theta(log(1/epsilon)); exact channel/parameter domain, quadratic support identity, explicit latitude/azimuth menu, positive-effect geometric-bin lower, implementation costs and nonuniform endpoints.
+- science/damping_crossover.md: matching uniform one-way alphabet integral for amplitude damping plus phase damping, including eta = 1 and s = 1. Gives the two-pole latitude grid, weighted-cap converse for general randomized physical effects, and joint parameter/accuracy limits.
 - references/RELATED_WORK.md and references/references.bib: attribution and operational differences from adjacent simulation problems.
 - verification/README.md: deterministic finite checks, their scope, and figure reproduction.
 
@@ -23,4 +24,4 @@ For the scientific story, start at science/README.md. For study, use the anchor 
 
 ## Preserve these distinctions
 
-The main exact classification includes finite public interaction trees, but the sharp epsilon-dependent alphabet law is one-way. The amplitude-damping exponent is matched for fixed survival 0 < eta < 1. Fixed additional coherence multiplier 0 < s < 1 instead gives a logarithmic alphabet; s=1 and s=0 have different limits, and no uniform crossover is asserted. eta = 0 is complete reset and eta = 1 is identity. A four-vertex decomposition per state is not a four-message global protocol. Lower bounds do not assume state preparation or measurement noncontextuality. Reference preservation concerns Bob's unknown side input, not an unknown quantum input at Alice. Finite tests do not prove the universal or asymptotic theorems.
+The exact classification includes finite public interaction trees. The quantitative alphabet law is one-way. The uniform proof assumes survival eta >= eta_0 > 0 and coherence multiplier 1/2 <= s <= 1. Its integral has denominator epsilon + (1-s^2)x + (1-eta)x^2. The fixed-channel phase-damping proof also covers fixed 0 < s < 1/2 at fixed positive eta. Complete reset is eta = 0, complete dephasing is s = 0, and identity requires eta = s = 1. The alphabet includes every possible menu label across inputs. The lower bound permits contextual physical effects, and the reference guarantee concerns Bob's unknown side input. The written proofs establish the universal asymptotic theorems.

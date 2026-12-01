@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "contacts": {
+    "target_states": 150,
+    "support_directions": 10025,
+    "max_support_residual": 8.881784197001252e-16,
+    "max_determinant_residual": 1.3882338170807138e-16
+  },
+  "fixed_menus": {
+    "angular_test_directions": 1505,
+    "actual_grid_label_counts": [
+      167574,
+      181756,
+      105733,
+      106395,
+      22052
+    ],
+    "minimum_support_slack": 0.0040000000000000036
+  },
+  "weighted_cap": {
+    "response_centers": 356,
+    "max_sampled_weighted_area": 8941.707713551408
+  },
+  "integral_limits": {
+    "explicit_endpoint_comparisons": 24,
+    "max_relative_integral_error": 1.4813327786633579e-06
+  },
+  "scope": "Finite geometry and endpoint diagnostics. The proofs establish the uniform law."
+}

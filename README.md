@@ -35,7 +35,19 @@ C_{\eta,s}(\varepsilon)=\log_2\log(1/\varepsilon)+O_{\eta,s}(1).
 
 The [matched dephased-damping theorem](science/dephased_damping.md) allows arbitrary shared randomness and physical decoders in its converse. An explicit latitude/azimuth menu attains the bound: Alice computes a convex decomposition of a slightly regularized output, sends a sampled vertex label, and Bob prepares that qubit before performing the requested joint measurement. This guarantees the outcome–reference error. Classical menu construction, arithmetic, state synthesis and the supplied measurement are separate implementation costs.
 
-The generic quantum-side-input task, perfect-channel impossibility, and finite depolarizing-channel simulations originate in [Naik, Zartab, Gisin, and Banik](references/RELATED_WORK.md#naik2026). The contribution here is the complete exact qubit classification and the matching accuracy laws for amplitude damping and its dephased family. The contrast isolates how quadratic versus quartic sphere contact changes approximate cost inside the same exact-impossibility class. [Svegborn, Bernal and Tavakoli](references/RELATED_WORK.md#svegborn2026) supply a close state-preparation-alphabet framework and an isotropic-noise comparison.
+## When the noise and error vanish together
+
+The [uniform crossover theorem](science/damping_crossover.md) gives one law across the identity, amplitude-damping and phase-damping regimes. Write $`a=1-\eta`$ for amplitude loss and $`b=1-s^2`$ for the phase-noise parameter. For any fixed $`\eta_0\gt0`$, the optimal one-way alphabet obeys
+
+```math
+M(\varepsilon;\eta,s)\asymp_{\eta_0}
+\int_0^1\frac{dx}{\varepsilon+bx+ax^2},
+\qquad \eta_0\le\eta\le1,\quad 1/2\le s\le1.
+```
+
+The constants are uniform in the displayed parameters for sufficiently small error. At fixed nonzero amplitude loss, phase noise below the scale $`b\sim\sqrt\varepsilon`$ preserves the inverse-square-root alphabet law. Above that scale, the alphabet is of order $`b^{-1}[1+\log(b^2/\varepsilon)]`$, with constants that may depend on the fixed amplitude loss. The integral also covers the approach to the identity. A two-pole latitude grid attains the law, and an area bound that weights each nearly pure output by its required accuracy gives the matching converse for arbitrary physical decoders.
+
+The generic quantum-side-input task, perfect-channel impossibility, and finite depolarizing-channel simulations originate in [Naik, Zartab, Gisin, and Banik](references/RELATED_WORK.md#naik2026). The contribution here is the complete exact qubit classification and the matched accuracy laws for amplitude and phase damping. [Svegborn, Bernal and Tavakoli](references/RELATED_WORK.md#svegborn2026) supply a close state-preparation-alphabet framework and an isotropic-noise comparison.
 
 ## Read the science
 
@@ -49,6 +61,7 @@ The [scientific overview](science/README.md) connects the question, proof mechan
 | Why randomized finite alphabets cannot evade the accuracy lower bound | [Cap-area lower bound](science/amplitude_lower.md) |
 | How a nonuniform spherical net supplies the matching protocol | [Preparation upper bound](science/amplitude_upper.md) |
 | How fixed additional phase noise changes the optimal alphabet to logarithmic | [Dephased damping: theorem, construction and converse](science/dephased_damping.md) |
+| How the sharp alphabet changes as damping and error vanish together | [Uniform damping crossover](science/damping_crossover.md) |
 | Inherited results and differences from other simulation resources | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 | Reproducible finite checks and their limitations | [Verification](verification/README.md) |
 
@@ -70,13 +83,14 @@ From the repository root:
 python3 -m pip install -r verification/requirements.txt
 python3 verification/verify_science.py
 python3 verification/verify_dephased.py
+python3 verification/verify_crossover.py
 ```
 
-The deterministic checks compare independent channel representations, the Bell-effect transpose identity, output eigenvalues, support geometry and reference-state error propagation. The dephased suite also builds actual finite latitude/azimuth menus, checks tested support directions and fixed-menu decompositions, and exercises the positive-effect scale inequalities. They detect normalization and implementation errors; the universal impossibility and asymptotic communication bounds are established by the written proofs. See [verification](verification/README.md) for the tested scope and figure reproduction.
+The deterministic checks compare independent channel representations, the Bell-effect transpose identity, output eigenvalues, support geometry and reference-state error propagation. They also test finite latitude/azimuth menus, the weighted response caps, and the analytic endpoint formulas. The written proofs establish the universal communication bounds. See [verification](verification/README.md) for the tested scope and figure reproduction.
 
 ## Scope
 
-The input to Alice is a complete classical description. The theorem concerns a worst-case finite message alphabet with uncharged local computation and input-independent shared randomness. It does not simulate an unknown, reference-entangled channel input. The quantitative laws are one-way and fix the nontrivial channel parameters before error tends to zero. Their constants are nonuniform at zero extra phase noise and other endpoints. No optimal joint crossover or finite expected communication law is asserted. An arbitrary physical decoder is allowed in the converses, even though the upper construction prepares states.
+The input to Alice is a complete classical description. Bob's side system can carry a reference. The quantitative laws charge the worst-case one-way alphabet, with input-independent shared randomness and local computation uncharged. The uniform law assumes a positive survival floor and coherence multiplier at least one half. Complete reset and complete dephasing have separate exact protocols. Optimal interaction and expected communication are outside the quantitative laws.
 
 ## Purpose and contact
 

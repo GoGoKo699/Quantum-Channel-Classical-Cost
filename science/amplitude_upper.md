@@ -282,7 +282,7 @@ At $`\eta=0`$, the channel always outputs $`|0\rangle\langle0|`$. Bob prepares t
 
 At $`\eta=1`$, the channel is the identity and its output set is the entire Bloch ball. The quartic-contact estimate is unavailable because $`1-h_1`$ vanishes in every direction. A uniform spherical net of angular covering radius $`\sqrt\delta`$ has $`O(\delta^{-1})`$ vertices and support at least $`1-\delta/2`$, so it contains the ball of radius $`1-\delta`$. The same preparation protocol consequently gives $`M=O(\varepsilon^{-1})`$. The whole-sphere argument in the [lower-bound endpoint analysis](amplitude_lower.md) gives the matching lower bound.
 
-For every fixed $`0\lt \eta\lt 1`$, the upper exponent is $`1/2`$. The displayed construction is not uniform near $`\eta=1`$; its prefactor diverges as the damped ellipsoid approaches the entire sphere. The endpoint $`\eta=0`$ likewise has a simpler exact protocol than the general construction. No optimal joint asymptotic law in $`(\eta,\varepsilon)`$ is asserted.
+For every fixed $`0\lt \eta\lt 1`$, the upper exponent is $`1/2`$. The displayed prefactor diverges as the damped ellipsoid approaches the entire sphere. The [uniform crossover construction](damping_crossover.md) gives the matched joint order in $`(\eta,\varepsilon)`$ when survival is bounded below, and also permits phase noise. The endpoint $`\eta=0`$ has a separate exact reset protocol.
 
 The communication cost counts a finite worst-case one-way alphabet. Shared randomness is unnecessary for this upper bound, and the proof makes no claim about expected communication or the optimal cost of interactive protocols.
 
